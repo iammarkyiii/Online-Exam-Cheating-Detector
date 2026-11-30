@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Log in - Exam Integrity System{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1 id="form-title">Log in</h1>
+  <form id="auth-form" autocomplete="on">
+    <label id="name-row" class="hidden">Full name
+      <input id="name" name="name" maxlength="80" autocomplete="name">
+    </label>
+    <label>Username
+      <input id="username" name="username" required maxlength="30" autocomplete="username"
+             autocapitalize="none">
+    </label>
+    <label>Password
+      <input id="password" name="password" type="password" required minlength="8"
+             autocomplete="current-password">
+    </label>
+    {% if teacher_signup %}
+    <label id="role-row" class="hidden">I am a
+      <select id="role"><option value="student">Student</option><option value="teacher">Teacher</option></select>
+    </label>
+    <label id="code-row" class="hidden">Teacher sign-up code
+      <input id="teacher-code" type="password" autocomplete="off">
+    </label>
+    {% endif %}
+    <p id="form-error" class="error hidden" role="alert"></p>
+    <button class="btn primary" id="submit-btn" type="submit">Log in</button>
+  </form>
+  <p class="muted"><a href="#" id="toggle">New student? Create an account</a></p>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/login.js') }}"></script>{% endblock %}

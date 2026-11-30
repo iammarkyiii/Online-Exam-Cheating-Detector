@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}Exam{% endblock %}
+{% block bodyclass %}exam-body{% endblock %}
+{% block content %}
+<div id="exam-root" data-code="{{ code }}">
+  <section id="screen-loading" class="card narrow"><p>Loading...</p></section>
+
+  <section id="screen-consent" class="card hidden">
+    <h1 id="c-title"></h1>
+    <p id="c-instructions" class="pre"></p>
+    <ul id="c-facts" class="facts"></ul>
+    <p id="c-reason" class="error hidden" role="alert"></p>
+
+    <div id="c-consent-box">
+      <h2>What is monitored</h2>
+      <p class="muted">Monitoring starts only after you agree below, and stops when you submit.
+        It never runs before or after the exam.</p>
+      <ul>
+        <li>Whether the exam is in <strong>full-screen</strong> mode, and when you leave it.</li>
+        <li>When you <strong>switch tabs or windows</strong>, or leave or reload the exam page.</li>
+        <li>Attempts to <strong>copy, cut, paste or right-click</strong> (these are blocked).</li>
+        <li>If the exam is opened on <strong>a second device or tab</strong> at the same time.</li>
+        <li>Your answers, and the <strong>time</strong> of each event above.</li>
+      </ul>
+      <h2>What is NOT monitored</h2>
+      <ul>
+        <li>No screen recording or screenshots.</li>
+        <li>No camera or microphone.</li>
+        <li>No keystroke logging. The system never sees what you type except your answers.</li>
+        <li>Nothing outside this exam page, and nothing before you agree or after you submit.</li>
+      </ul>
+      <p id="c-rules"></p>
+      <label class="check"><input type="checkbox" id="c-agree">
+        I have read this and I agree to be monitored as described, during this exam only.</label>
+      <p id="c-error" class="error hidden" role="alert"></p>
+      <button id="c-start" class="btn primary" disabled>Agree and start</button>
+      <a class="btn" href="/student">Cancel</a>
+    </div>
+    <p id="c-back" class="hidden"><a class="btn" href="/student">Back</a></p>
+  </section>
+
+  <section id="screen-exam" class="hidden">
+    <div class="exam-bar">
+      <strong id="e-title"></strong>
+      <span id="e-violations" class="pill">Violations: 0</span>
+      <span id="e-save" class="muted" aria-live="polite"></span>
+      <span id="e-timer" class="timer" role="timer">--:--</span>
+    </div>
+    <div class="card">
+      <p class="muted"><span id="e-progress"></span> <span id="e-points"></span></p>
+      <h2 id="e-text" class="pre"></h2>
+      <div id="e-answer"></div>
+      <div class="row">
+        <button id="e-prev" class="btn">Previous</button>
+        <button id="e-next" class="btn primary">Next</button>
+        <button id="e-submit" class="btn danger right">Submit exam</button>
+      </div>
+    </div>
+    <div id="e-palette" class="palette" aria-label="Question list"></div>
+  </section>
+
+  <section id="screen-done" class="card narrow hidden">
+    <h1 id="d-title">Exam submitted</h1>
+    <p id="d-message"></p>
+    <a class="btn primary" href="/student">Back to start</a>
+  </section>
+
+  <div id="fs-overlay" class="overlay hidden" role="alertdialog" aria-modal="true">
+    <div class="card narrow">
+      <h2>Full screen is required</h2>
+      <p>The exam is hidden until you return to full-screen mode. This was recorded.</p>
+      <button id="fs-return" class="btn primary">Return to full screen</button>
+    </div>
+  </div>
+
+  <div id="warn-overlay" class="overlay hidden" role="alertdialog" aria-modal="true">
+    <div class="card narrow warn">
+      <h2>Warning</h2>
+      <p id="warn-text"></p>
+      <button id="warn-ok" class="btn primary">I understand</button>
+    </div>
+  </div>
+
+  <div id="confirm-overlay" class="overlay hidden" role="alertdialog" aria-modal="true">
+    <div class="card narrow">
+      <h2>Submit the exam?</h2>
+      <p id="confirm-text"></p>
+      <button id="confirm-yes" class="btn danger">Yes, submit</button>
+      <button id="confirm-no" class="btn">Keep working</button>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/exam.js') }}"></script>{% endblock %}

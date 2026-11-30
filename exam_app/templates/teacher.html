@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Teacher dashboard{% endblock %}
+{% block content %}
+<h1>Your exams</h1>
+<div class="row"><button id="new-exam" class="btn primary">Create exam</button></div>
+<section id="create-card" class="card hidden">
+  <h2>New exam</h2>
+  {% include "_exam_form.html" %}
+</section>
+<section id="exam-list" class="list"></section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/examform.js') }}"></script>
+<script src="{{ url_for('static', filename='js/teacher.js') }}"></script>
+{% endblock %}

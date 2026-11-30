@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}Exam{% endblock %}
+{% block content %}
+<div id="te-root" data-id="{{ exam_id }}">
+  <p><a href="/teacher">&larr; All exams</a></p>
+  <h1 id="te-title">Exam</h1>
+  <p id="te-meta" class="muted"></p>
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-tab="live">Live monitor</button>
+    <button class="tab" data-tab="results">Scores</button>
+    <button class="tab" data-tab="questions">Questions</button>
+    <button class="tab" data-tab="settings">Settings</button>
+  </div>
+
+  <section id="tab-live" class="tabpane">
+    <p class="muted">Updates every 5 seconds. <span id="live-count"></span></p>
+    <div class="table-wrap"><table id="live-table"><thead><tr>
+      <th>Student</th><th>Status</th><th>Violations</th><th>Last seen</th><th></th>
+    </tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section id="tab-results" class="tabpane hidden">
+    <div class="row"><a id="export-link" class="btn" href="#">Export CSV</a></div>
+    <div class="table-wrap"><table id="results-table"><thead><tr>
+      <th>Student</th><th>Status</th><th>Score</th><th>Violations</th><th>Submitted</th><th></th>
+    </tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section id="tab-questions" class="tabpane hidden">
+    <div id="q-locked" class="notice hidden">Students have started this exam, so questions can no longer be changed.</div>
+    <div id="q-list"></div>
+    <div class="card" id="q-form-card">
+      <h2>Add a question</h2>
+      <form id="q-form">
+        <label>Type
+          <select id="q-type">
+            <option value="mc">Multiple choice</option>
+            <option value="tf">True / False</option>
+            <option value="short">Short answer</option>
+          </select></label>
+        <label>Question <textarea id="q-text" rows="2" required maxlength="2000"></textarea></label>
+        <div id="q-mc">
+          <p class="muted">Enter the choices and select the correct one.</p>
+          <div id="q-choices"></div>
+          <button type="button" class="btn small" id="q-add-choice">Add choice</button>
+        </div>
+        <div id="q-tf" class="hidden">
+          <label>Correct answer
+            <select id="q-tf-answer"><option>True</option><option>False</option></select></label>
+        </div>
+        <div id="q-short" class="hidden">
+          <label>Model answer (only you see this; short answers are graded by hand)
+            <textarea id="q-short-answer" rows="2" maxlength="2000"></textarea></label>
+        </div>
+        <label>Points <input id="q-points" type="number" min="1" max="100" value="1"></label>
+        <p id="q-error" class="error hidden" role="alert"></p>
+        <button class="btn primary" type="submit">Add question</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="tab-settings" class="tabpane hidden">
+    <div class="card">
+      <p>Exam code for students: <strong id="s-code" class="code"></strong></p>
+      {% include "_exam_form.html" %}
+      <hr>
+      <button class="btn danger" id="delete-exam">Delete this exam</button>
+    </div>
+  </section>
+
+  <div id="detail-overlay" class="overlay hidden">
+    <div class="card wide">
+      <div class="row"><h2 id="d-heading"></h2><button class="btn right" id="d-close">Close</button></div>
+      <h3>Activity log</h3>
+      <div class="table-wrap"><table id="d-events"><thead><tr><th>Time</th><th>Event</th><th>Detail</th><th>Counted</th></tr></thead><tbody></tbody></table></div>
+      <h3>Answers</h3>
+      <div id="d-answers"></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/examform.js') }}"></script>
+<script src="{{ url_for('static', filename='js/teacher_exam.js') }}"></script>
+{% endblock %}

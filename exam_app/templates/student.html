@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Join an exam{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>Join an exam</h1>
+  <p class="muted">Enter the exam code your teacher gave you.</p>
+  <form id="join-form">
+    <label>Exam code
+      <input id="code" maxlength="12" required autocomplete="off" autocapitalize="characters"
+             class="code-input" placeholder="e.g. DEMO01">
+    </label>
+    <p id="form-error" class="error hidden" role="alert"></p>
+    <button class="btn primary" type="submit">Continue</button>
+  </form>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/student.js') }}"></script>{% endblock %}

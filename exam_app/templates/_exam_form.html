@@ -1,0 +1,21 @@
+<form id="exam-form">
+  <label>Title <input id="f-title" required maxlength="200"></label>
+  <label>Instructions for students
+    <textarea id="f-instructions" rows="3" maxlength="5000"></textarea></label>
+  <div class="grid2">
+    <label>Opens at <input id="f-start" type="datetime-local" required></label>
+    <label>Closes at <input id="f-end" type="datetime-local" required></label>
+  </div>
+  <label>Time limit (minutes) <input id="f-limit" type="number" min="1" max="600" value="30" required></label>
+  <fieldset>
+    <legend>Options</legend>
+    <label class="check"><input type="checkbox" id="f-shuffle-q"> Shuffle question order</label>
+    <label class="check"><input type="checkbox" id="f-shuffle-c"> Shuffle multiple-choice options</label>
+    <label class="check"><input type="checkbox" id="f-one" checked> Allow only one attempt per student</label>
+    <label>Violations before the attempt is flagged
+      <input id="f-max" type="number" min="1" max="20" value="3"></label>
+    <label class="check"><input type="checkbox" id="f-auto"> Also submit the attempt automatically when it is flagged</label>
+  </fieldset>
+  <p id="f-error" class="error hidden" role="alert"></p>
+  <button class="btn primary" type="submit" id="f-submit">Save</button>
+</form>

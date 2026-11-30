@@ -95,4 +95,4 @@ async function renderNav() {
       h("button", { class: "btn small", onclick: logout }, "Log out"));
   } catch (e) { /* not logged in */ }
 }
-if (!document.body.classList.contains("exam-body") && window.location.pathname !== "/login") renderNav();
+if (!document.body.classList.contains("exam-body") && window.location.pathname !== "/login" && window.location.pathname !== "/") renderNav();

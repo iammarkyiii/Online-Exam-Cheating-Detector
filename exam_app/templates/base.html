@@ -8,8 +8,8 @@
 </head>
 <body class="{% block bodyclass %}{% endblock %}">
   <header class="topbar">
-    <a class="brand" href="/">Exam Integrity System</a>
-    <nav id="nav"></nav>
+    <a class="brand" href="/">Exam<span class="brand-dot">Integrity</span></a>
+    <nav id="nav">{% block nav %}{% endblock %}</nav>
   </header>
   <main id="app" class="container">
     {% block content %}{% endblock %}

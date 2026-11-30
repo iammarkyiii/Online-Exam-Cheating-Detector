@@ -99,7 +99,7 @@ def me():
 def home():
     user = current_user()
     if user is None:
-        return redirect(url_for("auth.login_page"))
+        return render_template("landing.html")
     return redirect(url_for("pages.teacher_home" if user.role == "teacher" else "pages.student_home"))
 
 

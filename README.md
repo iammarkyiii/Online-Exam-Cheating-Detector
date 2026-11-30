@@ -11,6 +11,7 @@ Step-by-step guides:
 
 - [Run it on Windows with VS Code](docs/WINDOWS_SETUP.md)
 - [Deploy it on Vercel with Neon](docs/VERCEL_DEPLOY.md)
+- [Project documentation for school (overview, how it works, limits)](docs/DOCUMENTATION.md), also as [Word](docs/Exam_Integrity_System_Documentation.docx) and [PDF](docs/Exam_Integrity_System_Documentation.pdf)
 
 ## Try it in two minutes
 

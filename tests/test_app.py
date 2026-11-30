@@ -719,3 +719,14 @@ def test_security_headers_block_camera_and_inline_scripts(app):
     assert "camera=()" in resp.headers["Permissions-Policy"]
     assert "default-src 'self'" in resp.headers["Content-Security-Policy"]
     assert "<script>" not in resp.get_data(as_text=True)
+
+
+def test_landing_page_when_logged_out_and_redirect_when_logged_in(app, teacher):
+    resp = app.test_client().get("/")
+    assert resp.status_code == 200
+    html = resp.get_data(as_text=True)
+    assert 'href="/login"' in html
+    assert "<script>" not in html
+    assert 'aria-hidden="true"' in html  # decorative SVGs are hidden from screen readers
+    resp = teacher.client.get("/")
+    assert resp.status_code == 302 and resp.headers["Location"].endswith("/teacher")
